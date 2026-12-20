@@ -295,6 +295,115 @@
       color: var(--ink-soft);
     }
 
+    /* ROI Chart Card */
+    .roi-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      padding: 24px 24px 20px;
+      margin: 20px 0 28px;
+    }
+
+    .roi-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      margin-bottom: 16px;
+    }
+
+    .roi-title {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .roi-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-soft);
+    }
+
+    .roi-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lg-line {
+      width: 16px;
+      height: 2px;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .lg-dash {
+      width: 16px;
+      border-top: 2px dashed #8a5a2b;
+      display: inline-block;
+    }
+
+    .lg-area {
+      width: 12px;
+      height: 12px;
+      background: rgba(30, 58, 95, 0.14);
+      border: 1px solid rgba(30, 58, 95, 0.35);
+      display: inline-block;
+    }
+
+    .roi-svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .roi-svg {
+      display: block;
+      width: 100%;
+      min-width: 560px;
+      height: auto;
+    }
+
+    .zone-hit {
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .zone-hit:hover {
+      opacity: 0.88;
+    }
+
+    .roi-inspector {
+      margin-top: 14px;
+      padding: 14px 16px;
+      background: var(--paper);
+      border-left: 2.5px solid var(--accent);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      font-size: 0.86rem;
+    }
+
+    .roi-inspector-badge {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+    }
+
+    .roi-inspector-text {
+      color: var(--ink);
+      flex: 1 1 360px;
+    }
+
     /* Matrix Table */
     .table-wrap {
       overflow-x: auto;
@@ -540,7 +649,7 @@
         grid-template-columns: 1fr;
       }
       .profile-row { gap: 8px; }
-      .primary-offer, .contact-card { padding: 24px 20px; }
+      .primary-offer, .contact-card, .roi-card { padding: 20px 18px; }
       nav { gap: 16px; }
     }
   </style>
@@ -627,12 +736,124 @@
 
         <div class="block" id="research">
           <div class="block-head">
-            <h2>語彙習得時間マトリクス（日本人想定）</h2>
+            <h2>語彙習得のROIとマトリクス</h2>
             <span class="num">03</span>
           </div>
           <p class="method-note">
-            「毎日なんとなく勉強する」のをやめるための定量的ベンチマークです。日本人の学習実感に近い見出し語（Lemma）基準を採用し、言語間距離の補正と個人差の95%信頼区間を算出しています。
+            語学の投資対効果（ROI）は直線ではありません。B1付近までは最小工数で行動範囲が一気に広がり、C1へは急勾配になりますが、到達後は趣味を超えた「一生物の複利資産」になります。
           </p>
+
+          <!-- ROI Curve (SVG) -->
+          <div class="roi-card">
+            <div class="roi-top">
+              <div class="roi-title">ROI Regime Curve — Effort vs. Marginal Return &amp; Moat</div>
+              <div class="roi-legend">
+                <span><i class="lg-area"></i>Zone</span>
+                <span><i class="lg-line"></i>Cumulative Cost</span>
+                <span><i class="lg-dash"></i>Marginal ROI</span>
+              </div>
+            </div>
+
+            <div class="roi-svg-wrap">
+              <svg class="roi-svg" viewBox="0 0 780 300" role="img" aria-label="語学のROI曲線グラフ">
+                <defs>
+                  <linearGradient id="roiGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#1e3a5f" stop-opacity="0.18" />
+                    <stop offset="48%" stop-color="#1e3a5f" stop-opacity="0.06" />
+                    <stop offset="100%" stop-color="#8a5a2b" stop-opacity="0.14" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Regime Bands -->
+                <rect class="zone-hit" data-zone="roi" x="64" y="28" width="230" height="212" fill="rgba(30, 58, 95, 0.08)" />
+                <rect class="zone-hit" data-zone="climb" x="294" y="28" width="248" height="212" fill="rgba(20, 20, 20, 0.035)" />
+                <rect class="zone-hit" data-zone="moat" x="542" y="28" width="204" height="212" fill="rgba(138, 90, 43, 0.09)" />
+
+                <!-- Grid Lines -->
+                <g stroke="#dedcd5" stroke-width="1">
+                  <line x1="64" y1="240" x2="746" y2="240" />
+                  <line x1="64" y1="187" x2="746" y2="187" stroke-dasharray="3 3" />
+                  <line x1="64" y1="134" x2="746" y2="134" stroke-dasharray="3 3" />
+                  <line x1="64" y1="81" x2="746" y2="81" stroke-dasharray="3 3" />
+                  <line x1="64" y1="28" x2="64" y2="240" />
+                </g>
+
+                <!-- Band Dividers -->
+                <line x1="294" y1="28" x2="294" y2="240" stroke="#9e9c94" stroke-dasharray="4 4" />
+                <line x1="542" y1="28" x2="542" y2="240" stroke="#9e9c94" stroke-dasharray="4 4" />
+
+                <!-- Band Labels -->
+                <g font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="600" letter-spacing="0.06">
+                  <text x="179" y="47" text-anchor="middle" fill="#1e3a5f">HIGH ROI ZONE</text>
+                  <text x="418" y="47" text-anchor="middle" fill="#5c5b56">STEEP CLIMB</text>
+                  <text x="644" y="47" text-anchor="middle" fill="#8a5a2b">LIFELONG MOAT</text>
+                </g>
+
+                <!-- Area under Cumulative Cost -->
+                <path
+                  d="M 64 234 C 150 225, 225 206, 294 184 C 385 154, 465 112, 542 74 C 615 44, 685 35, 746 32 L 746 240 L 64 240 Z"
+                  fill="url(#roiGrad)"
+                />
+
+                <!-- Marginal ROI Curve (dashed) -->
+                <path
+                  d="M 64 148 C 138 78, 222 66, 294 94 C 382 128, 465 178, 542 192 C 612 204, 682 206, 746 206"
+                  fill="none"
+                  stroke="#8a5a2b"
+                  stroke-width="2"
+                  stroke-dasharray="6 4"
+                />
+
+                <!-- Cumulative Cost Curve (solid) -->
+                <path
+                  d="M 64 234 C 150 225, 225 206, 294 184 C 385 154, 465 112, 542 74 C 615 44, 685 35, 746 32"
+                  fill="none"
+                  stroke="#1e3a5f"
+                  stroke-width="2.6"
+                />
+
+                <!-- Milestone Nodes -->
+                <g fill="#ffffff" stroke="#141414" stroke-width="1.8">
+                  <circle cx="64" cy="234" r="4" />
+                  <circle cx="179" cy="216" r="4" />
+                  <circle cx="294" cy="184" r="5" fill="#1e3a5f" />
+                  <circle cx="418" cy="133" r="4" />
+                  <circle cx="542" cy="74" r="5" fill="#8a5a2b" />
+                  <circle cx="746" cy="32" r="4" />
+                </g>
+
+                <!-- X-Axis Labels -->
+                <g font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#141414" text-anchor="middle">
+                  <text x="64" y="262">A1</text>
+                  <text x="179" y="262">A2</text>
+                  <text x="294" y="262">B1</text>
+                  <text x="418" y="262">B2</text>
+                  <text x="542" y="262">C1</text>
+                  <text x="746" y="262">C2+</text>
+                </g>
+                <g font-family="sans-serif" font-size="10" fill="#5c5b56" text-anchor="middle">
+                  <text x="64" y="278">1k</text>
+                  <text x="179" y="278">2.5k</text>
+                  <text x="294" y="278">5k</text>
+                  <text x="418" y="278">9k</text>
+                  <text x="542" y="278">15k</text>
+                  <text x="746" y="278">25k+</text>
+                </g>
+
+                <!-- Y-Axis Tag -->
+                <text x="18" y="136" transform="rotate(-90 18 136)" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="#5c5b56" text-anchor="middle">
+                  SCALE / INDEX
+                </text>
+              </svg>
+            </div>
+
+            <div class="roi-inspector" id="roi-inspector">
+              <span class="roi-inspector-badge" id="roi-badge">B1 PEAK ROI</span>
+              <span class="roi-inspector-text" id="roi-desc">
+                A1→B1は最小の時間で「型・基礎語彙・定型折衝」が揃う黄金帯。まずはここで実務の詰まりを解消するのが最も合理的です。
+              </span>
+            </div>
+          </div>
 
           <div class="table-wrap">
             <table class="matrix">
@@ -861,6 +1082,34 @@
           if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }, 60);
       });
+    });
+
+    const zoneMeta = {
+      roi: {
+        badge: 'HIGH ROI ZONE (A1–B1)',
+        desc: '最小の時間で「型・基礎語彙・定型折衝」が揃う黄金帯。まずはここで実務の詰まりを解消するのが最も合理的です。'
+      },
+      climb: {
+        badge: 'STEEP CLIMB (B1–C1)',
+        desc: '語彙の尾部が長くなり、投下時間が非線形に跳ねる区間。構造化と削ぎ落としなしに走ると消耗しやすい領域です。'
+      },
+      moat: {
+        badge: 'LIFELONG MOAT (C1–C2+)',
+        desc: '到達コストは高いものの、趣味を超えた「一生物の複利資産」になる領域。交渉・一次情報・思想の自由度が別次元になります。'
+      }
+    };
+
+    const roiBadge = document.getElementById('roi-badge');
+    const roiDesc = document.getElementById('roi-desc');
+    document.querySelectorAll('.zone-hit').forEach(el => {
+      const update = () => {
+        const meta = zoneMeta[el.dataset.zone];
+        if (!meta) return;
+        roiBadge.textContent = meta.badge;
+        roiDesc.textContent = meta.desc;
+      };
+      el.addEventListener('mouseenter', update);
+      el.addEventListener('click', update);
     });
   </script>
 </body>
