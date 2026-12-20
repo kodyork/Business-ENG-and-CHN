@@ -13,7 +13,7 @@
       --rule: #dedcd5;
       --accent: #1e3a5f;
       --font-display: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif;
-      --font-sans: "Helvetica Neue", Helvetica, Arial, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+      --font-sans: Arial, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
       --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
     }
 
@@ -152,6 +152,7 @@
       text-decoration: none;
       border: none;
       padding: 13px 26px;
+      font-family: var(--font-sans);
       font-size: 0.9rem;
       font-weight: 500;
       cursor: pointer;
@@ -163,6 +164,7 @@
     .text-action {
       background: none;
       border: none;
+      font-family: var(--font-sans);
       color: var(--ink-soft);
       font-size: 0.88rem;
       cursor: pointer;
@@ -233,6 +235,12 @@
       content: "・";
       color: var(--accent);
       font-weight: 700;
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
     }
 
     .option-offer {
@@ -382,7 +390,7 @@
       margin-top: 14px;
       padding: 14px 16px;
       background: var(--paper);
-      border-left: 2.5px solid var(--accent);
+      border-top: 1px solid var(--rule);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -544,12 +552,14 @@
     }
 
     .manifesto-quote {
-      border-left: 3px solid var(--accent);
-      padding: 8px 0 8px 20px;
-      margin: 32px 0;
+      border: none;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      padding: 24px 0;
+      margin: 34px 0;
       font-family: var(--font-display);
       font-size: 1.15rem;
-      line-height: 1.8;
+      line-height: 1.9;
       color: var(--ink);
     }
 
@@ -642,6 +652,7 @@
     }
 
     @media (max-width: 720px) {
+      .option-grid,
       .video-grid,
       .flow-steps,
       .profile-row,
@@ -705,12 +716,22 @@
             </ul>
           </div>
 
-          <div class="option-offer">
-            <div class="tag">Optional Add-on</div>
-            <h3>中国語・多言語の設計サポート</h3>
-            <p>
-              ビジネス英語の枠組みをベースに、中華圏との実務連絡や複数言語の並行立ち上げを個別で調整します。
-            </p>
+          <div class="option-grid">
+            <div class="option-offer">
+              <div class="tag">Optional Add-on</div>
+              <h3>中国語・多言語の設計サポート</h3>
+              <p>
+                ビジネス英語の枠組みをベースに、中華圏との実務連絡や複数言語の並行立ち上げを個別で調整します。
+              </p>
+            </div>
+
+            <div class="option-offer">
+              <div class="tag">Custom Tooling</div>
+              <h3>パーソナル語学ツールの開発</h3>
+              <p>
+                必要に応じて、あなたの語彙ログ・反復設計・実務フレーズ管理に合わせた軽量な語学ツールを設計・開発します。
+              </p>
+            </div>
           </div>
         </div>
 
@@ -724,7 +745,7 @@
           </p>
           <ol class="flow-steps">
             <li><strong>1. 詰まりの特定</strong>使う場面とボトルネックを1つに絞る</li>
-            <li><strong>2. 削ぎ落とし設計</strong>不要な教材・暗記を止めて型を作る</li>
+            <li><strong>2. 削ぎ落とし設計</strong>不要な教材・暗記を止め、必要なら専用ツールも組む</li>
             <li><strong>3. 実戦と手入れ</strong>週次で言い回しを磨き定着させる</li>
           </ol>
 
@@ -831,7 +852,7 @@
                   <text x="542" y="262">C1</text>
                   <text x="746" y="262">C2+</text>
                 </g>
-                <g font-family="sans-serif" font-size="10" fill="#5c5b56" text-anchor="middle">
+                <g font-family="Arial, sans-serif" font-size="10" fill="#5c5b56" text-anchor="middle">
                   <text x="64" y="278">1k</text>
                   <text x="179" y="278">2.5k</text>
                   <text x="294" y="278">5k</text>
