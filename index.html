@@ -241,6 +241,7 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 16px;
+      margin-bottom: 24px;
     }
 
     .option-offer {
@@ -258,6 +259,74 @@
     .option-offer p {
       font-size: 0.9rem;
       color: var(--ink-soft);
+    }
+
+    /* Pricing Table */
+    .pricing-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      padding: 24px;
+    }
+
+    .pricing-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin-bottom: 14px;
+    }
+
+    .pricing-title {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .pricing-sub {
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+    }
+
+    .pricing-wrap {
+      overflow-x: auto;
+    }
+
+    table.pricing {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 580px;
+      font-size: 0.86rem;
+    }
+
+    table.pricing th,
+    table.pricing td {
+      padding: 13px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--rule);
+      vertical-align: top;
+    }
+
+    table.pricing thead th {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-soft);
+      background: #f5f4ef;
+      font-weight: 600;
+    }
+
+    table.pricing tr:last-child td {
+      border-bottom: none;
+    }
+
+    .price-num {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
     }
 
     /* Method */
@@ -303,15 +372,15 @@
       color: var(--ink-soft);
     }
 
-    /* ROI Chart Card */
-    .roi-card {
+    /* Diagram Cards (ROI / 2x2 / Transfer) */
+    .viz-card {
       background: var(--surface);
       border: 1px solid var(--rule);
       padding: 24px 24px 20px;
-      margin: 20px 0 28px;
+      margin: 20px 0 26px;
     }
 
-    .roi-top {
+    .viz-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
@@ -320,7 +389,7 @@
       margin-bottom: 16px;
     }
 
-    .roi-title {
+    .viz-title {
       font-family: var(--font-mono);
       font-size: 0.78rem;
       letter-spacing: 0.08em;
@@ -329,7 +398,7 @@
       font-weight: 600;
     }
 
-    .roi-legend {
+    .viz-legend {
       display: flex;
       flex-wrap: wrap;
       gap: 16px;
@@ -338,7 +407,7 @@
       color: var(--ink-soft);
     }
 
-    .roi-legend span {
+    .viz-legend span {
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -365,28 +434,32 @@
       display: inline-block;
     }
 
-    .roi-svg-wrap {
+    .svg-wrap {
       width: 100%;
       overflow-x: auto;
     }
 
-    .roi-svg {
+    .viz-svg {
       display: block;
       width: 100%;
       min-width: 560px;
       height: auto;
     }
 
-    .zone-hit {
+    .zone-hit,
+    .quad-hit,
+    .node-hit {
       cursor: pointer;
       transition: opacity 0.15s ease;
     }
 
-    .zone-hit:hover {
+    .zone-hit:hover,
+    .quad-hit:hover,
+    .node-hit:hover {
       opacity: 0.88;
     }
 
-    .roi-inspector {
+    .inspector {
       margin-top: 14px;
       padding: 14px 16px;
       background: var(--paper);
@@ -399,7 +472,7 @@
       font-size: 0.86rem;
     }
 
-    .roi-inspector-badge {
+    .inspector-badge {
       font-family: var(--font-mono);
       font-size: 0.74rem;
       font-weight: 600;
@@ -407,9 +480,25 @@
       letter-spacing: 0.06em;
     }
 
-    .roi-inspector-text {
+    .inspector-text {
       color: var(--ink);
       flex: 1 1 360px;
+    }
+
+    .viz-split {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin: 20px 0 26px;
+    }
+
+    .viz-split .viz-card {
+      margin: 0;
+      padding: 20px 18px 16px;
+    }
+
+    .viz-split .viz-svg {
+      min-width: 0;
     }
 
     /* Matrix Table */
@@ -651,7 +740,8 @@
       color: var(--ink-soft);
     }
 
-    @media (max-width: 720px) {
+    @media (max-width: 780px) {
+      .viz-split,
       .option-grid,
       .video-grid,
       .flow-steps,
@@ -660,7 +750,7 @@
         grid-template-columns: 1fr;
       }
       .profile-row { gap: 8px; }
-      .primary-offer, .contact-card, .roi-card { padding: 20px 18px; }
+      .primary-offer, .contact-card, .viz-card, .pricing-card { padding: 20px 18px; }
       nav { gap: 16px; }
     }
   </style>
@@ -696,13 +786,13 @@
           </div>
           <div class="cta-row">
             <button class="btn-primary" data-tab="contact">初回相談を申し込む</button>
-            <button class="text-action" data-scroll="offering">プログラムを見る</button>
+            <button class="text-action" data-scroll="offering">プログラム・料金を見る</button>
           </div>
         </div>
 
         <div class="block" id="offering">
           <div class="block-head">
-            <h2>提供内容</h2>
+            <h2>提供内容・料金</h2>
             <span class="num">01</span>
           </div>
 
@@ -733,6 +823,45 @@
               </p>
             </div>
           </div>
+
+          <div class="pricing-card" id="pricing">
+            <div class="pricing-head">
+              <div class="pricing-title">Fee Schedule — Asynchronous &amp; Advisory</div>
+              <div class="pricing-sub">少人数枠（月3〜4名目安）／初期モニターは3ヶ月継続・匿名実績掲載が条件</div>
+            </div>
+            <div class="pricing-wrap">
+              <table class="pricing">
+                <thead>
+                  <tr>
+                    <th>プラン</th>
+                    <th>内容</th>
+                    <th>初期モニター</th>
+                    <th>正規（月額）</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Plan A</strong><br /><span style="color:var(--ink-soft);font-size:0.78rem;">非同期メイン</span></td>
+                    <td>週次レビュー＋実務スクリプト添削（週2〜3本）＋非同期チャット</td>
+                    <td class="price-num">35,000円</td>
+                    <td class="price-num">50,000円</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Plan B</strong><br /><span style="color:var(--ink-soft);font-size:0.78rem;">隔週1on1付き</span></td>
+                    <td>Plan Aの全内容＋隔週30分のオンライン1on1（想定問答・戦略調整）</td>
+                    <td class="price-num">45,000円</td>
+                    <td class="price-num">75,000円</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Add-on</strong><br /><span style="color:var(--ink-soft);font-size:0.78rem;">多言語／ツール</span></td>
+                    <td>中国語・他言語設計の個別調整／パーソナル語学ツールの設計・開発</td>
+                    <td class="price-num">要相談</td>
+                    <td class="price-num">個別見積</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
         </div>
 
         <div class="block">
@@ -757,7 +886,7 @@
 
         <div class="block" id="research">
           <div class="block-head">
-            <h2>語彙習得のROIとマトリクス</h2>
+            <h2>語彙習得のROI・構造マップ・マトリクス</h2>
             <span class="num">03</span>
           </div>
           <p class="method-note">
@@ -765,18 +894,18 @@
           </p>
 
           <!-- ROI Curve (SVG) -->
-          <div class="roi-card">
-            <div class="roi-top">
-              <div class="roi-title">ROI Regime Curve — Effort vs. Marginal Return &amp; Moat</div>
-              <div class="roi-legend">
+          <div class="viz-card">
+            <div class="viz-top">
+              <div class="viz-title">ROI Regime Curve — Effort vs. Marginal Return &amp; Moat</div>
+              <div class="viz-legend">
                 <span><i class="lg-area"></i>Zone</span>
                 <span><i class="lg-line"></i>Cumulative Cost</span>
                 <span><i class="lg-dash"></i>Marginal ROI</span>
               </div>
             </div>
 
-            <div class="roi-svg-wrap">
-              <svg class="roi-svg" viewBox="0 0 780 300" role="img" aria-label="語学のROI曲線グラフ">
+            <div class="svg-wrap">
+              <svg class="viz-svg" viewBox="0 0 780 300" role="img" aria-label="語学のROI曲線グラフ">
                 <defs>
                   <linearGradient id="roiGrad" x1="0" y1="0" x2="1" y2="0">
                     <stop offset="0%" stop-color="#1e3a5f" stop-opacity="0.18" />
@@ -785,12 +914,10 @@
                   </linearGradient>
                 </defs>
 
-                <!-- Regime Bands -->
                 <rect class="zone-hit" data-zone="roi" x="64" y="28" width="230" height="212" fill="rgba(30, 58, 95, 0.08)" />
                 <rect class="zone-hit" data-zone="climb" x="294" y="28" width="248" height="212" fill="rgba(20, 20, 20, 0.035)" />
                 <rect class="zone-hit" data-zone="moat" x="542" y="28" width="204" height="212" fill="rgba(138, 90, 43, 0.09)" />
 
-                <!-- Grid Lines -->
                 <g stroke="#dedcd5" stroke-width="1">
                   <line x1="64" y1="240" x2="746" y2="240" />
                   <line x1="64" y1="187" x2="746" y2="187" stroke-dasharray="3 3" />
@@ -799,24 +926,20 @@
                   <line x1="64" y1="28" x2="64" y2="240" />
                 </g>
 
-                <!-- Band Dividers -->
                 <line x1="294" y1="28" x2="294" y2="240" stroke="#9e9c94" stroke-dasharray="4 4" />
                 <line x1="542" y1="28" x2="542" y2="240" stroke="#9e9c94" stroke-dasharray="4 4" />
 
-                <!-- Band Labels -->
                 <g font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="600" letter-spacing="0.06">
                   <text x="179" y="47" text-anchor="middle" fill="#1e3a5f">HIGH ROI ZONE</text>
                   <text x="418" y="47" text-anchor="middle" fill="#5c5b56">STEEP CLIMB</text>
                   <text x="644" y="47" text-anchor="middle" fill="#8a5a2b">LIFELONG MOAT</text>
                 </g>
 
-                <!-- Area under Cumulative Cost -->
                 <path
                   d="M 64 234 C 150 225, 225 206, 294 184 C 385 154, 465 112, 542 74 C 615 44, 685 35, 746 32 L 746 240 L 64 240 Z"
                   fill="url(#roiGrad)"
                 />
 
-                <!-- Marginal ROI Curve (dashed) -->
                 <path
                   d="M 64 148 C 138 78, 222 66, 294 94 C 382 128, 465 178, 542 192 C 612 204, 682 206, 746 206"
                   fill="none"
@@ -825,7 +948,6 @@
                   stroke-dasharray="6 4"
                 />
 
-                <!-- Cumulative Cost Curve (solid) -->
                 <path
                   d="M 64 234 C 150 225, 225 206, 294 184 C 385 154, 465 112, 542 74 C 615 44, 685 35, 746 32"
                   fill="none"
@@ -833,7 +955,6 @@
                   stroke-width="2.6"
                 />
 
-                <!-- Milestone Nodes -->
                 <g fill="#ffffff" stroke="#141414" stroke-width="1.8">
                   <circle cx="64" cy="234" r="4" />
                   <circle cx="179" cy="216" r="4" />
@@ -843,7 +964,6 @@
                   <circle cx="746" cy="32" r="4" />
                 </g>
 
-                <!-- X-Axis Labels -->
                 <g font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#141414" text-anchor="middle">
                   <text x="64" y="262">A1</text>
                   <text x="179" y="262">A2</text>
@@ -861,18 +981,125 @@
                   <text x="746" y="278">25k+</text>
                 </g>
 
-                <!-- Y-Axis Tag -->
                 <text x="18" y="136" transform="rotate(-90 18 136)" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="#5c5b56" text-anchor="middle">
                   SCALE / INDEX
                 </text>
               </svg>
             </div>
 
-            <div class="roi-inspector" id="roi-inspector">
-              <span class="roi-inspector-badge" id="roi-badge">B1 PEAK ROI</span>
-              <span class="roi-inspector-text" id="roi-desc">
+            <div class="inspector">
+              <span class="inspector-badge" id="roi-badge">B1 PEAK ROI</span>
+              <span class="inspector-text" id="roi-desc">
                 A1→B1は最小の時間で「型・基礎語彙・定型折衝」が揃う黄金帯。まずはここで実務の詰まりを解消するのが最も合理的です。
               </span>
+            </div>
+          </div>
+
+          <!-- 2x2 Sweet Spot Scatter + L1 Transfer Map -->
+          <div class="viz-split">
+            <!-- 2x2 Map -->
+            <div class="viz-card">
+              <div class="viz-top">
+                <div class="viz-title">2×2 Sweet Spot — Coverage vs. Cognitive Load</div>
+              </div>
+              <div class="svg-wrap">
+                <svg class="viz-svg" viewBox="0 0 380 280" role="img" aria-label="語彙カバー率と認知負荷の2x2マップ">
+                  <!-- Quadrants -->
+                  <rect class="quad-hit" data-quad="sweet" x="210" y="24" width="144" height="106" fill="rgba(30, 58, 95, 0.12)" />
+                  <rect class="quad-hit" data-quad="found" x="66" y="24" width="144" height="106" fill="rgba(30, 58, 95, 0.04)" />
+                  <rect class="quad-hit" data-quad="drain" x="210" y="130" width="144" height="106" fill="rgba(138, 90, 43, 0.12)" />
+                  <rect class="quad-hit" data-quad="noise" x="66" y="130" width="144" height="106" fill="rgba(20, 20, 20, 0.03)" />
+
+                  <!-- Axes -->
+                  <line x1="66" y1="236" x2="354" y2="236" stroke="#141414" stroke-width="1.2" />
+                  <line x1="66" y1="24" x2="66" y2="236" stroke="#141414" stroke-width="1.2" />
+                  <line x1="210" y1="24" x2="210" y2="236" stroke="#9e9c94" stroke-dasharray="4 4" />
+                  <line x1="66" y1="130" x2="354" y2="130" stroke="#9e9c94" stroke-dasharray="4 4" />
+
+                  <!-- Quadrant Labels -->
+                  <g font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="600">
+                    <text x="282" y="42" text-anchor="middle" fill="#1e3a5f">SWEET SPOT</text>
+                    <text x="138" y="42" text-anchor="middle" fill="#5c5b56">CORE BASE</text>
+                    <text x="282" y="224" text-anchor="middle" fill="#8a5a2b">DIMINISHING</text>
+                    <text x="138" y="224" text-anchor="middle" fill="#78766f">NOISE / LOW ROI</text>
+                  </g>
+
+                  <!-- Points -->
+                  <g class="quad-hit" data-quad="found">
+                    <circle cx="118" cy="96" r="7" fill="#5c5b56" />
+                    <text x="118" y="83" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#141414">A1–A2 (1–2.5k)</text>
+                  </g>
+                  <g class="quad-hit" data-quad="sweet">
+                    <circle cx="256" cy="76" r="9" fill="#1e3a5f" />
+                    <text x="268" y="64" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#1e3a5f">B1–B2 (5–9k)</text>
+                  </g>
+                  <g class="quad-hit" data-quad="drain">
+                    <circle cx="252" cy="176" r="7" fill="#8a5a2b" />
+                    <text x="252" y="162" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#141414">C1 (15k)</text>
+                    <circle cx="322" cy="196" r="6" fill="#8a5a2b" opacity="0.7" />
+                    <text x="322" y="184" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#5c5b56">C2+ (25k+)</text>
+                  </g>
+
+                  <!-- Axis Titles -->
+                  <text x="210" y="264" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" fill="#5c5b56">PRACTICAL COVERAGE →</text>
+                  <text x="18" y="130" transform="rotate(-90 18 130)" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" fill="#5c5b56">LOW LOAD (EFFICIENCY) →</text>
+                </svg>
+              </div>
+              <div class="inspector">
+                <span class="inspector-badge" id="quad-badge">SWEET SPOT</span>
+                <span class="inspector-text" id="quad-desc">
+                  B1–B2は実務カバー率と認知負荷のバランスが最良。まずは「削ぎ落とした核」を固めます。
+                </span>
+              </div>
+            </div>
+
+            <!-- L1 Transfer Map -->
+            <div class="viz-card">
+              <div class="viz-top">
+                <div class="viz-title">L1 Transfer Architecture — Shared Skeleton</div>
+              </div>
+              <div class="svg-wrap">
+                <svg class="viz-svg" viewBox="0 0 380 280" role="img" aria-label="第一言語転移マップ">
+                  <!-- Connector Lines -->
+                  <g stroke="#9e9c94" stroke-width="1.4" stroke-dasharray="3 3">
+                    <line x1="74" y1="106" x2="190" y2="178" />
+                    <line x1="190" y1="106" x2="190" y2="178" />
+                    <line x1="306" y1="106" x2="190" y2="178" />
+                  </g>
+
+                  <!-- Top Target Nodes -->
+                  <g class="node-hit" data-node="en">
+                    <rect x="20" y="34" width="108" height="72" fill="#f7f6f2" stroke="#1e3a5f" stroke-width="1.5" />
+                    <text x="74" y="62" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="bold" fill="#1e3a5f">ENGLISH</text>
+                    <text x="74" y="82" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5c5b56">交渉・仕様・論理</text>
+                  </g>
+
+                  <g class="node-hit" data-node="zh">
+                    <rect x="136" y="34" width="108" height="72" fill="#f7f6f2" stroke="#1e3a5f" stroke-width="1.5" />
+                    <text x="190" y="62" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="bold" fill="#1e3a5f">MANDARIN</text>
+                    <text x="190" y="82" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5c5b56">現場・商習慣・漢字</text>
+                  </g>
+
+                  <g class="node-hit" data-node="tool">
+                    <rect x="252" y="34" width="108" height="72" fill="#f7f6f2" stroke="#8a5a2b" stroke-width="1.5" />
+                    <text x="306" y="62" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="bold" fill="#8a5a2b">L3+ / TOOLS</text>
+                    <text x="306" y="82" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5c5b56">他言語・専用設計</text>
+                  </g>
+
+                  <!-- Base L1 OS -->
+                  <g class="node-hit" data-node="l1">
+                    <rect x="34" y="176" width="312" height="78" fill="#1e3a5f" />
+                    <text x="190" y="206" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="bold" fill="#ffffff">L1 COGNITIVE &amp; STRUCTURAL OS</text>
+                    <text x="190" y="228" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#e5e9ef">第一言語の語彙・論点構成・批判的思考（損なわない）</text>
+                  </g>
+                </svg>
+              </div>
+              <div class="inspector">
+                <span class="inspector-badge" id="node-badge">L1 OS BASE</span>
+                <span class="inspector-text" id="node-desc">
+                  ゼロから子どもと同じ道をなぞらず、第一言語の思考骨格を土台に複数言語へ転移させます。
+                </span>
+              </div>
             </div>
           </div>
 
@@ -1105,7 +1332,22 @@
       });
     });
 
-    const zoneMeta = {
+    function bindInspector(selector, metaMap, badgeId, descId) {
+      const badge = document.getElementById(badgeId);
+      const desc = document.getElementById(descId);
+      document.querySelectorAll(selector).forEach(el => {
+        const update = () => {
+          const meta = metaMap[el.dataset.zone || el.dataset.quad || el.dataset.node];
+          if (!meta) return;
+          badge.textContent = meta.badge;
+          desc.textContent = meta.desc;
+        };
+        el.addEventListener('mouseenter', update);
+        el.addEventListener('click', update);
+      });
+    }
+
+    bindInspector('.zone-hit', {
       roi: {
         badge: 'HIGH ROI ZONE (A1–B1)',
         desc: '最小の時間で「型・基礎語彙・定型折衝」が揃う黄金帯。まずはここで実務の詰まりを解消するのが最も合理的です。'
@@ -1118,20 +1360,45 @@
         badge: 'LIFELONG MOAT (C1–C2+)',
         desc: '到達コストは高いものの、趣味を超えた「一生物の複利資産」になる領域。交渉・一次情報・思想の自由度が別次元になります。'
       }
-    };
+    }, 'roi-badge', 'roi-desc');
 
-    const roiBadge = document.getElementById('roi-badge');
-    const roiDesc = document.getElementById('roi-desc');
-    document.querySelectorAll('.zone-hit').forEach(el => {
-      const update = () => {
-        const meta = zoneMeta[el.dataset.zone];
-        if (!meta) return;
-        roiBadge.textContent = meta.badge;
-        roiDesc.textContent = meta.desc;
-      };
-      el.addEventListener('mouseenter', update);
-      el.addEventListener('click', update);
-    });
+    bindInspector('.quad-hit', {
+      sweet: {
+        badge: 'SWEET SPOT (B1–B2)',
+        desc: '実務カバー率と認知負荷のバランスが最良。まずは「削ぎ落とした核」を固めます。'
+      },
+      found: {
+        badge: 'CORE BASE (A1–A2)',
+        desc: '最短で土台を作るフェーズ。不要な単語帳を増やすより、発音と基本構文の摩擦を消す方が効きます。'
+      },
+      drain: {
+        badge: 'DIMINISHING (C1–C2+)',
+        desc: '1語あたりの労力が跳ねる領域。ここは「一生物の資産」として覚悟を決めた人向けです。'
+      },
+      noise: {
+        badge: 'NOISE / LOW ROI',
+        desc: '実務の再現性につながりにくい暗記や作業。まず削ぎ落とす対象です。'
+      }
+    }, 'quad-badge', 'quad-desc');
+
+    bindInspector('.node-hit', {
+      l1: {
+        badge: 'L1 OS BASE',
+        desc: 'ゼロから子どもと同じ道をなぞらず、第一言語の思考骨格を土台に複数言語へ転移させます。'
+      },
+      en: {
+        badge: 'ENGLISH',
+        desc: '仕様調整・進捗共有・交渉の論点を、日本語の論理構造を崩さず英語へマッピングします。'
+      },
+      zh: {
+        badge: 'MANDARIN',
+        desc: '中華圏の現場・商習慣・語彙体系を、日本人の認知特性に合わせて再設計します。'
+      },
+      tool: {
+        badge: 'L3+ / TOOLS',
+        desc: '3言語目以降の立ち上げや、語彙ログ・反復設計を最適化する軽量ツールを必要に応じて構築します。'
+      }
+    }, 'node-badge', 'node-desc');
   </script>
 </body>
 </html>
