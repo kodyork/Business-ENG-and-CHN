@@ -170,7 +170,7 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
     .num {
@@ -187,18 +187,17 @@
       margin-bottom: 12px;
     }
 
-    .lead-sub {
-      color: var(--ink-soft);
-      font-size: 0.95rem;
-      max-width: 600px;
-      margin-bottom: 28px;
+    /* Video Proof */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
     }
 
-    /* Video Proof */
     .video-box {
       background: var(--surface);
       border: 1px solid var(--rule);
-      padding: 16px;
+      padding: 14px;
     }
 
     .video-ratio {
@@ -217,12 +216,12 @@
     }
 
     .video-caption {
-      margin-top: 12px;
-      font-size: 0.84rem;
+      margin-top: 10px;
+      font-size: 0.86rem;
       color: var(--ink-soft);
     }
 
-    /* Offerings (Clear hierarchy: Primary vs Option) */
+    /* Offerings */
     .primary-offer {
       background: var(--surface);
       border-left: 3px solid var(--accent);
@@ -242,7 +241,7 @@
 
     .offer-points {
       list-style: none;
-      margin: 18px 0 24px;
+      margin: 18px 0 0;
       display: grid;
       gap: 8px;
       font-size: 0.92rem;
@@ -342,13 +341,10 @@
       padding: 28px 0 44px;
       font-size: 0.8rem;
       color: var(--ink-soft);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
     }
 
     @media (max-width: 720px) {
+      .video-grid,
       .flow-steps,
       .profile-row,
       .cred-list {
@@ -397,21 +393,31 @@
             <h2>発話サンプル（限定公開）</h2>
             <span class="num">01</span>
           </div>
-          <p class="lead-sub">
-            会議・交渉のトーンと、言語を切り替える際の思考のテンポを確認できます。
-          </p>
-          <div class="video-box">
-            <div class="video-ratio">
-              <!-- YouTube限定公開動画の VIDEO_ID を差し替えてください -->
-              <iframe
-                src="https://www.youtube-nocookie.com/embed/VIDEO_ID"
-                title="kodyork speaking sample"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen
-              ></iframe>
+          <div class="video-grid">
+            <div class="video-box">
+              <div class="video-ratio">
+                <!-- 英語の限定公開YouTube動画IDに差し替え -->
+                <iframe
+                  src="https://www.youtube-nocookie.com/embed/ENGLISH_VIDEO_ID"
+                  title="kodyork English speaking sample"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <div class="video-caption">英語</div>
             </div>
-            <div class="video-caption">
-              English &amp; Mandarin briefing sample (Unlisted).
+
+            <div class="video-box">
+              <div class="video-ratio">
+                <!-- 中国語の限定公開YouTube動画IDに差し替え -->
+                <iframe
+                  src="https://www.youtube-nocookie.com/embed/CHINESE_VIDEO_ID"
+                  title="kodyork Chinese speaking sample"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <div class="video-caption">中国語</div>
             </div>
           </div>
         </div>
@@ -427,10 +433,9 @@
             <h2>ビジネス英語・越境実務コーチング</h2>
             <ul class="offer-points">
               <li>会議進行・進捗共有・仕様調整・価格交渉の実務スクリプト添削</li>
-              <li>週次レビューと非同期チャットによる定着設計</li>
+              <li>週次レビューと非同期チャットによる学習設計と伴走</li>
               <li>業務負荷を上げない自習メニューの選定</li>
             </ul>
-            <button class="btn-primary" data-tab="contact">適合確認・相談する</button>
           </div>
 
           <div class="option-offer">
@@ -465,7 +470,7 @@
           <div>
             <h2>来歴</h2>
             <p>
-              慶應義塾大学商学部卒。北京大学光華管理学院国際本科卒。外資系ハードウェアメーカーにてグローバルプロジェクトマネジメントに従事し、日・英・中を横断した折衝・進行管理を担当。
+              外資系ハードウェアメーカーにてグローバルプロジェクトマネジメントに従事し、日・英・中を横断した折衝・進行管理を担当。慶應義塾大学商学部卒（商学士）。北京大学光華管理学院国際本科卒（経営学士）。
             </p>
           </div>
         </div>
@@ -493,9 +498,7 @@
         <div class="contact-card">
           <div class="kicker">Inquiry</div>
           <h2>ご相談・お申し込み</h2>
-          <p>
-            現在は少人数・非同期ベースを中心に受け付けています。現在の職種や伸ばしたい場面を短くお送りください。
-          </p>
+          <p>お気軽にどうぞ！</p>
           <!-- メールアドレスまたはフォームURLに差し替えてください -->
           <a
             href="mailto:your-email@example.com?subject=kodyork%20%E3%81%94%E7%9B%B8%E8%AB%87"
@@ -509,9 +512,8 @@
   </main>
 
   <footer>
-    <div class="wrap" style="display:flex;justify-content:space-between;width:100%;flex-wrap:wrap;gap:12px;">
+    <div class="wrap">
       <span>&copy; 2026 kodyork</span>
-      <span>Tokyo / Yokohama</span>
     </div>
   </footer>
 
