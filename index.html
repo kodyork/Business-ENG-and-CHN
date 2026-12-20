@@ -732,37 +732,35 @@
     }
 
     .portrait-box {
-      background: var(--surface);
-      border: 1px solid var(--rule);
-      padding: 8px;
+      background: transparent;
+      border: none;
+      padding: 0;
     }
 
     .portrait-frame {
       width: 100%;
-      aspect-ratio: 4 / 5;
-      background: #ebe9e2;
+      background: transparent;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      color: var(--ink-soft);
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      letter-spacing: 0.06em;
-      text-align: center;
-      padding: 12px;
+      padding: 0;
     }
 
     .portrait-frame img {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
+      height: auto;
+      max-height: 300px;
+      object-fit: contain;
+      object-position: center;
       display: block;
     }
 
     .portrait-caption {
-      margin-top: 6px;
+      margin-top: 8px;
+      font-family: var(--font-mono);
       font-size: 0.74rem;
+      letter-spacing: 0.04em;
       color: var(--ink-soft);
     }
 
@@ -1339,9 +1337,7 @@
             </div>
             <figure class="portrait-box">
               <div class="portrait-frame">
-                <!-- 画像ファイルを配置したら下のコメントを外して src を差し替え -->
-                <!-- <img src="./portrait.jpg" alt="kodyork portrait" /> -->
-                <span>PORTRAIT<br />./portrait.jpg</span>
+                <img src="./portrait.jpg" alt="Kodai Yoshioka" />
               </div>
               <figcaption class="portrait-caption">Kodai Yoshioka</figcaption>
             </figure>
