@@ -30,7 +30,7 @@
     }
 
     .wrap {
-      max-width: 840px;
+      max-width: 860px;
       margin: 0 auto;
       padding: 0 28px;
     }
@@ -255,7 +255,7 @@
     /* Method */
     .method-note {
       font-size: 0.98rem;
-      max-width: 640px;
+      max-width: 660px;
       margin-bottom: 24px;
     }
 
@@ -293,6 +293,127 @@
 
     .manifesto-teaser span {
       color: var(--ink-soft);
+    }
+
+    /* Matrix Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      margin: 20px 0 14px;
+    }
+
+    table.matrix {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+      font-size: 0.84rem;
+    }
+
+    table.matrix th,
+    table.matrix td {
+      padding: 12px 14px;
+      text-align: center;
+      border-bottom: 1px solid var(--rule);
+      border-right: 1px solid var(--rule);
+      vertical-align: middle;
+    }
+
+    table.matrix th:last-child,
+    table.matrix td:last-child {
+      border-right: none;
+    }
+
+    table.matrix tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.matrix thead th {
+      background: #f0eee8;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    table.matrix tbody th {
+      text-align: left;
+      background: #faf9f6;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .val-main {
+      display: block;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--ink);
+      font-family: var(--font-mono);
+    }
+
+    .val-ci {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--ink-soft);
+      font-family: var(--font-mono);
+    }
+
+    .table-caption {
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+      margin-bottom: 18px;
+    }
+
+    /* Accordion for Technical Details */
+    details.tech-note {
+      border: 1px solid var(--rule);
+      background: rgba(255, 255, 255, 0.55);
+      padding: 16px 20px;
+      font-size: 0.86rem;
+    }
+
+    details.tech-note summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--accent);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    details.tech-note summary::-webkit-details-marker { display: none; }
+
+    details.tech-note summary::after {
+      content: "＋";
+      font-family: var(--font-mono);
+      font-weight: 400;
+    }
+
+    details.tech-note[open] summary::after {
+      content: "－";
+    }
+
+    .tech-body {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
+      color: var(--ink);
+      line-height: 1.85;
+    }
+
+    .tech-body p + p,
+    .tech-body ul {
+      margin-top: 10px;
+    }
+
+    .tech-body ul {
+      padding-left: 18px;
+      color: var(--ink-soft);
+      font-size: 0.82rem;
     }
 
     /* Manifesto Tab */
@@ -504,10 +625,101 @@
           </div>
         </div>
 
+        <div class="block" id="research">
+          <div class="block-head">
+            <h2>語彙習得時間マトリクス（日本人想定）</h2>
+            <span class="num">03</span>
+          </div>
+          <p class="method-note">
+            「毎日なんとなく勉強する」のをやめるための定量的ベンチマークです。日本人の学習実感に近い見出し語（Lemma）基準を採用し、言語間距離の補正と個人差の95%信頼区間を算出しています。
+          </p>
+
+          <div class="table-wrap">
+            <table class="matrix">
+              <thead>
+                <tr>
+                  <th>現在 \ 目標</th>
+                  <th>A2 (2,500語)</th>
+                  <th>B1 (5,000語)</th>
+                  <th>B2 (9,000語)</th>
+                  <th>C1 (15,000語)</th>
+                  <th>C2 (25,000語)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th>A1 (1,000語)</th>
+                  <td><span class="val-main">110h</span><span class="val-ci">[70–155]</span></td>
+                  <td><span class="val-main">390h</span><span class="val-ci">[240–540]</span></td>
+                  <td><span class="val-main">920h</span><span class="val-ci">[470–1370]</span></td>
+                  <td><span class="val-main">2,170h</span><span class="val-ci">[900–3450]</span></td>
+                  <td><span class="val-main">4,670h</span><span class="val-ci">[1470–7880]</span></td>
+                </tr>
+                <tr>
+                  <th>A2 (2,500語)</th>
+                  <td>—</td>
+                  <td><span class="val-main">280h</span><span class="val-ci">[170–390]</span></td>
+                  <td><span class="val-main">810h</span><span class="val-ci">[410–1210]</span></td>
+                  <td><span class="val-main">2,060h</span><span class="val-ci">[850–3270]</span></td>
+                  <td><span class="val-main">4,560h</span><span class="val-ci">[1430–7690]</span></td>
+                </tr>
+                <tr>
+                  <th>B1 (5,000語)</th>
+                  <td>—</td>
+                  <td>—</td>
+                  <td><span class="val-main">530h</span><span class="val-ci">[270–790]</span></td>
+                  <td><span class="val-main">1,780h</span><span class="val-ci">[730–2830]</span></td>
+                  <td><span class="val-main">4,280h</span><span class="val-ci">[1340–7220]</span></td>
+                </tr>
+                <tr>
+                  <th>B2 (9,000語)</th>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td><span class="val-main">1,250h</span><span class="val-ci">[515–1985]</span></td>
+                  <td><span class="val-main">3,750h</span><span class="val-ci">[1180–6320]</span></td>
+                </tr>
+                <tr>
+                  <th>C1 (15,000語)</th>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td><span class="val-main">2,500h</span><span class="val-ci">[785–4215]</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-caption">
+            ※ 単位：時間。上段は推定平均値、下段 [ ] は95%信頼区間（最短〜最長）。B2＝英検準1級・TOEIC 800点目安、C1＝英検1級・海外大学院目安、C2＝TIME誌・教養あるネイティブ層目安。
+          </div>
+
+          <details class="tech-note">
+            <summary>算出ロジック・技術的背景について</summary>
+            <div class="tech-body">
+              <p>
+                <strong>1. Lemma（見出し語）基準の採用：</strong> 従来の Word Family 基準ではなく、活用形（run, runs, ran）を1語、派生語（runner）を別語とみなす基準を採用し、日本人の学習実感に近い数値へ補正しています。
+              </p>
+              <p>
+                <strong>2. 日本人補正係数（1.5〜2.5）：</strong> 英語と語源が近い欧州系言語話者とは異なり、日本語話者はラテン・ギリシャ語源の抽象語（B2〜C1）や低頻度語（C2）の推測が効きにくいため、FSIの言語間距離および語彙頻度分布を踏まえてレベル帯別に補正係数を適用しています。
+              </p>
+              <p>
+                <strong>3. 95%信頼区間の設定：</strong> 学習アプローチ（単語帳暗記か多読か）による個人差を可視化するため、目標帯に応じて変動係数（CV：B1 0.20 ／ C1 0.30 ／ C2 0.35）を設定してレンジを算出しています。
+              </p>
+              <ul>
+                <li>Brysbaert, M., et al. (2016). How many words do we know? Frontiers in Psychology.</li>
+                <li>Nation, I.S.P. (2006). How large a vocabulary is needed for reading and listening?</li>
+                <li>Chujo, K. &amp; Utiyama, M. (2005). Understanding Text Coverage and its Implications.</li>
+                <li>Foreign Service Institute (FSI), U.S. Department of State. Language Difficulty Ranking.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
         <div class="block" id="sample">
           <div class="block-head">
             <h2>参考動画</h2>
-            <span class="num">03</span>
+            <span class="num">04</span>
           </div>
           <div class="video-grid">
             <div class="video-box">
