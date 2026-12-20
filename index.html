@@ -25,7 +25,7 @@
       background: var(--paper);
       color: var(--ink);
       font-family: var(--font-sans);
-      line-height: 1.8;
+      line-height: 1.85;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -50,6 +50,7 @@
       justify-content: space-between;
       align-items: center;
       height: 68px;
+      gap: 16px;
     }
 
     .brand {
@@ -60,11 +61,14 @@
       background: none;
       border: none;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     nav {
       display: flex;
-      gap: 28px;
+      gap: 24px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
     }
 
     .nav-link {
@@ -108,16 +112,24 @@
 
     .hero h1 {
       font-family: var(--font-display);
-      font-size: clamp(1.9rem, 4vw, 2.85rem);
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
       font-weight: 500;
-      line-height: 1.3;
+      line-height: 1.35;
       letter-spacing: 0.01em;
-      margin-bottom: 24px;
+      margin-bottom: 16px;
+    }
+
+    .hero-thesis {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      color: var(--accent);
+      margin-bottom: 28px;
+      letter-spacing: 0.02em;
     }
 
     .hero-lead {
-      max-width: 600px;
-      font-size: 1rem;
+      max-width: 620px;
+      font-size: 0.98rem;
       color: var(--ink);
       margin-bottom: 32px;
     }
@@ -128,7 +140,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 18px;
+      gap: 20px;
     }
 
     .btn-primary {
@@ -252,6 +264,7 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 20px;
       list-style: none;
+      margin-bottom: 28px;
     }
 
     .flow-steps li {
@@ -264,6 +277,56 @@
       display: block;
       font-size: 0.92rem;
       margin-bottom: 4px;
+    }
+
+    .manifesto-teaser {
+      padding: 20px 24px;
+      border: 1px solid var(--rule);
+      background: rgba(255, 255, 255, 0.55);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+    }
+
+    .manifesto-teaser span {
+      color: var(--ink-soft);
+    }
+
+    /* Manifesto Tab */
+    .manifesto-article {
+      max-width: 680px;
+    }
+
+    .manifesto-article h2 {
+      font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+      line-height: 1.4;
+      margin-bottom: 28px;
+    }
+
+    .manifesto-article p {
+      font-size: 1rem;
+      line-height: 2;
+      margin-bottom: 22px;
+      color: var(--ink);
+    }
+
+    .manifesto-quote {
+      border-left: 3px solid var(--accent);
+      padding: 8px 0 8px 20px;
+      margin: 32px 0;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      line-height: 1.8;
+      color: var(--ink);
+    }
+
+    .manifesto-end {
+      margin-top: 40px;
+      padding-top: 28px;
+      border-top: 1px solid var(--rule);
     }
 
     /* Video Proof */
@@ -357,6 +420,7 @@
       }
       .profile-row { gap: 8px; }
       .primary-offer, .contact-card { padding: 24px 20px; }
+      nav { gap: 16px; }
     }
   </style>
 </head>
@@ -366,6 +430,7 @@
       <button class="brand" data-tab="overview">kodyork</button>
       <nav aria-label="Navigation">
         <button class="nav-link active" data-tab="overview">Overview</button>
+        <button class="nav-link" data-tab="manifesto">Manifesto</button>
         <button class="nav-link" data-tab="profile">Profile</button>
         <button class="nav-link" data-tab="contact">Contact</button>
       </nav>
@@ -379,6 +444,7 @@
         <div class="hero">
           <div class="kicker">Cross-Border Business English</div>
           <h1>伝えるべき論点を、<br />迷わず、スマートに。</h1>
+          <div class="hero-thesis">第一言語の豊かさを武器にした、大人の知的な多言語獲得。</div>
           <div class="hero-lead">
             <p>
               外資系・グローバル案件の現場で伝えるべきことをスマートに伝えるために。実践的なビジネス英語／多言語習得をしてきた私が、語学の方法、設計、手入れなどを楽しくお伝えします！
@@ -431,6 +497,11 @@
             <li><strong>2. 削ぎ落とし設計</strong>不要な教材・暗記を止めて型を作る</li>
             <li><strong>3. 実戦と手入れ</strong>週次で言い回しを磨き定着させる</li>
           </ol>
+
+          <div class="manifesto-teaser">
+            <span>なぜ「大人の多言語獲得」なのか——この活動の背景にある思想について。</span>
+            <button class="text-action" data-tab="manifesto">Manifestoを読む</button>
+          </div>
         </div>
 
         <div class="block" id="sample">
@@ -466,6 +537,40 @@
             </div>
           </div>
         </div>
+      </section>
+
+      <!-- MANIFESTO -->
+      <section id="manifesto" class="panel">
+        <article class="manifesto-article">
+          <div class="kicker">Manifesto / Philosophy</div>
+          <h2>第一言語の豊かさを武器にした、<br />大人の知的な多言語獲得。</h2>
+
+          <p>
+            言語学習は、本来もっと自由で、楽しいものです。正しい道を歩めば、新しい視点や世界とつながる喜びが自然と開けてきます。それなのに、根性論の暗記や不要な学習に縛られ、辛い思いをしている人があまりにも多いと感じています。
+          </p>
+
+          <p>
+            また、近年広がる過度な早期教育にも強い違和感があります。思考の土台となる第一言語（母語）を十分に育てる前に、形だけの外国語を急がせることは、その人が本来持っていたはずの豊かな思考力や表現力を損なう危うさをはらんでいます。
+          </p>
+
+          <blockquote class="manifesto-quote">
+            憲法は言論の自由を保障していますが、<br />
+            それを本当の意味で生きるには、<br />
+            話したい言語を誰よりも早く、豊かに話せる基盤と道筋が必要です。
+          </blockquote>
+
+          <p>
+            大人には、すでに磨き上げてきた第一言語の語彙・論理・世界観という最大の武器があります。だからこそ、ゼロから子どもと同じ道をなぞる必要はありません。不要なものをあえて削ぎ落とし、構造から設計すれば、最小の工数で「自分の頭で考え、自分の言葉で語る自由」を手に入れることができます。
+          </p>
+
+          <p>
+            kodyorkは、単なる語学レッスンではなく、あなたがどの言語でも自分らしく議論し、表現し、自由に生きるための「知的基盤」を整える場所でありたいと思っています。
+          </p>
+
+          <div class="manifesto-end">
+            <button class="btn-primary" data-tab="contact">ご相談・お申し込みへ</button>
+          </div>
+        </article>
       </section>
 
       <!-- PROFILE -->
