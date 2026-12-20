@@ -3,567 +3,540 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>kodyork | Practical Multilingual Advisory</title>
+  <title>kodyork — Cross-Border English &amp; Multilingual Advisory</title>
   <style>
     :root {
-      --bg: #ffffff;
-      --fg: #000000;
-      --muted: #555555;
-      --line: #000000;
-      --line-subtle: #e0e0e0;
-      --font-sans: "Helvetica Neue", Helvetica, Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", Meiryo, sans-serif;
+      --paper: #f7f6f2;
+      --surface: #ffffff;
+      --ink: #141414;
+      --ink-soft: #5c5b56;
+      --rule: #dedcd5;
+      --accent: #1e3a5f;
+      --font-display: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif;
+      --font-sans: "Helvetica Neue", Helvetica, Arial, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html {
-      font-size: 16px;
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
-      background-color: var(--bg);
-      color: var(--fg);
+      background: var(--paper);
+      color: var(--ink);
       font-family: var(--font-sans);
-      line-height: 1.75;
+      line-height: 1.8;
       -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      max-width: 960px;
+    .wrap {
+      max-width: 840px;
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 28px;
     }
 
-    /* Header */
+    /* Top Bar */
     header {
-      padding: 28px 0 18px;
-      border-bottom: 1.5px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247, 246, 242, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .header-inner {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
+      height: 68px;
     }
 
     .brand {
-      font-size: 1.05rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: lowercase;
-      cursor: pointer;
-    }
-
-    .nav-tabs {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
-
-    .nav-btn {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      letter-spacing: 0.06em;
+      color: var(--ink);
       background: none;
       border: none;
-      font-family: inherit;
-      font-size: 0.85rem;
-      letter-spacing: 0.04em;
-      color: var(--muted);
       cursor: pointer;
-      padding: 4px 0;
-      position: relative;
-      transition: color 0.15s ease;
     }
 
-    .nav-btn:hover,
-    .nav-btn.active {
-      color: var(--fg);
-      font-weight: 700;
+    nav {
+      display: flex;
+      gap: 28px;
     }
 
-    .nav-btn.active::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -2px;
-      height: 1.5px;
-      background-color: var(--fg);
+    .nav-link {
+      background: none;
+      border: none;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      cursor: pointer;
+      padding: 6px 0;
+      border-bottom: 1.5px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
     }
 
-    /* Main Content & Tabs */
-    main {
-      padding: 36px 0 48px;
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--ink);
+      border-bottom-color: var(--accent);
     }
 
-    .tab-panel {
-      display: none;
-      animation: fadeIn 0.2s ease;
-    }
-
-    .tab-panel.active {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Bordered Box (LEXICAL X-RAY motif) */
-    .frame {
-      border: 1px solid var(--line);
-      padding: 48px 32px;
-      margin-bottom: 24px;
-    }
+    /* Panels */
+    main { padding: 56px 0 96px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
 
     /* Hero */
     .hero {
-      text-align: center;
-      padding: 72px 32px;
+      padding: 24px 0 64px;
+      border-bottom: 1px solid var(--rule);
     }
 
-    .eyebrow {
-      font-size: 0.72rem;
-      letter-spacing: 0.18em;
+    .kicker {
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--fg);
-      margin-bottom: 24px;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 18px;
     }
 
     .hero h1 {
-      font-size: clamp(2rem, 5vw, 3.25rem);
-      font-weight: 800;
-      line-height: 1.15;
-      letter-spacing: -0.02em;
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 4vw, 2.85rem);
+      font-weight: 500;
+      line-height: 1.3;
+      letter-spacing: 0.01em;
+      margin-bottom: 24px;
+    }
+
+    .hero-lead {
+      max-width: 600px;
+      font-size: 1rem;
+      color: var(--ink);
+      margin-bottom: 32px;
+    }
+
+    .hero-lead p + p { margin-top: 12px; }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      border: none;
+      padding: 13px 26px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .btn-primary:hover { opacity: 0.9; }
+
+    .text-action {
+      background: none;
+      border: none;
+      color: var(--ink-soft);
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .text-action:hover { color: var(--ink); }
+
+    /* Sections */
+    .block {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .block:last-child { border-bottom: none; }
+
+    .block-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 24px;
+    }
+
+    .num {
+      font-size: 0.78rem;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+      font-weight: 600;
+    }
+
+    h2 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .lead-sub {
+      color: var(--ink-soft);
+      font-size: 0.95rem;
+      max-width: 600px;
       margin-bottom: 28px;
     }
 
-    .hero h1 .underline {
-      display: inline-block;
-      border-bottom: 4px solid var(--fg);
-      padding-bottom: 2px;
+    /* Video Proof */
+    .video-box {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      padding: 16px;
     }
 
-    .hero-copy {
-      max-width: 620px;
-      margin: 0 auto 36px;
-      font-size: 0.95rem;
-      line-height: 1.9;
-      color: var(--fg);
+    .video-ratio {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #1a1d21;
     }
 
-    .hero-copy p + p {
+    .video-ratio iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-caption {
       margin-top: 12px;
+      font-size: 0.84rem;
+      color: var(--ink-soft);
     }
 
-    .btn-group {
+    /* Offerings (Clear hierarchy: Primary vs Option) */
+    .primary-offer {
+      background: var(--surface);
+      border-left: 3px solid var(--accent);
+      padding: 28px 32px;
+      margin-bottom: 20px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .offer-points {
+      list-style: none;
+      margin: 18px 0 24px;
+      display: grid;
+      gap: 8px;
+      font-size: 0.92rem;
+    }
+
+    .offer-points li::before {
+      content: "・";
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .option-offer {
+      padding: 22px 24px;
+      border: 1px solid var(--rule);
+      background: transparent;
+    }
+
+    .option-offer h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .option-offer p {
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+    }
+
+    /* Method */
+    .method-note {
+      font-size: 0.98rem;
+      max-width: 640px;
+      margin-bottom: 24px;
+    }
+
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      list-style: none;
+    }
+
+    .flow-steps li {
+      border-top: 1px solid var(--ink);
+      padding-top: 12px;
+      font-size: 0.88rem;
+    }
+
+    .flow-steps strong {
+      display: block;
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+    }
+
+    /* Profile */
+    .profile-row {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 24px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .profile-row:last-child { border-bottom: none; }
+
+    .profile-key {
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .cred-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 24px;
+      font-size: 0.92rem;
+    }
+
+    /* Contact */
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      padding: 40px 36px;
+      max-width: 620px;
+    }
+
+    .contact-card p {
+      color: var(--ink-soft);
+      margin: 12px 0 28px;
+      font-size: 0.94rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--rule);
+      padding: 28px 0 44px;
+      font-size: 0.8rem;
+      color: var(--ink-soft);
       display: flex;
-      justify-content: center;
+      justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
     }
 
-    .btn {
-      display: inline-block;
-      padding: 14px 32px;
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-decoration: none;
-      cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-
-    .btn-primary {
-      background-color: var(--fg);
-      color: var(--bg);
-      border: 1px solid var(--fg);
-    }
-
-    .btn-primary:hover {
-      background-color: var(--bg);
-      color: var(--fg);
-    }
-
-    .btn-secondary {
-      background-color: var(--bg);
-      color: var(--fg);
-      border: 1px solid var(--fg);
-    }
-
-    .btn-secondary:hover {
-      background-color: var(--fg);
-      color: var(--bg);
-    }
-
-    /* Programs Grid */
-    .programs-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 24px;
-      margin-bottom: 24px;
-    }
-
-    .program-card {
-      border: 1px solid var(--line);
-      padding: 32px;
-    }
-
-    .card-index {
-      font-size: 0.75rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-
-    .program-card h2 {
-      font-size: 1.3rem;
-      font-weight: 700;
-      margin-bottom: 12px;
-      letter-spacing: -0.01em;
-    }
-
-    .program-lead {
-      font-size: 0.9rem;
-      margin-bottom: 20px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--line-subtle);
-    }
-
-    .program-list {
-      list-style: none;
-      font-size: 0.88rem;
-    }
-
-    .program-list li {
-      position: relative;
-      padding-left: 16px;
-      margin-bottom: 10px;
-    }
-
-    .program-list li::before {
-      content: "—";
-      position: absolute;
-      left: 0;
-      color: var(--fg);
-    }
-
-    /* Accordion */
-    .accordion {
-      border: 1px solid var(--line);
-    }
-
-    .accordion-header {
-      width: 100%;
-      background: var(--bg);
-      border: none;
-      padding: 20px 28px;
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--fg);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-      text-align: left;
-    }
-
-    .accordion-icon {
-      font-size: 1.2rem;
-      font-weight: 400;
-      line-height: 1;
-      transition: transform 0.2s ease;
-    }
-
-    .accordion.open .accordion-icon {
-      transform: rotate(45deg);
-    }
-
-    .accordion-body {
-      display: none;
-      padding: 0 28px 28px;
-      font-size: 0.9rem;
-      line-height: 1.9;
-      border-top: 1px solid var(--line-subtle);
-    }
-
-    .accordion.open .accordion-body {
-      display: block;
-      padding-top: 20px;
-    }
-
-    /* Profile Tab */
-    .section-block + .section-block {
-      margin-top: 36px;
-      padding-top: 32px;
-      border-top: 1px solid var(--line-subtle);
-    }
-
-    .section-label {
-      font-size: 0.75rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 12px;
-    }
-
-    .section-block h2 {
-      font-size: 1.25rem;
-      font-weight: 700;
-      margin-bottom: 14px;
-    }
-
-    .credential-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      list-style: none;
-      margin-top: 8px;
-    }
-
-    .credential-grid li {
-      border: 1px solid var(--line-subtle);
-      padding: 12px 16px;
-      font-size: 0.9rem;
-      font-weight: 500;
-    }
-
-    /* Contact Tab */
-    .contact-frame {
-      text-align: center;
-      padding: 64px 32px;
-    }
-
-    .contact-frame h2 {
-      font-size: 1.6rem;
-      font-weight: 800;
-      margin-bottom: 16px;
-      letter-spacing: -0.01em;
-    }
-
-    .contact-frame p {
-      max-width: 520px;
-      margin: 0 auto 32px;
-      font-size: 0.92rem;
-    }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--line-subtle);
-      padding: 24px 0 40px;
-      text-align: center;
-      font-size: 0.78rem;
-      letter-spacing: 0.04em;
-      color: var(--fg);
-    }
-
-    /* Responsive */
     @media (max-width: 720px) {
-      header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
-      }
-
-      .hero {
-        padding: 48px 20px;
-      }
-
-      .frame {
-        padding: 32px 20px;
-      }
-
-      .programs-grid,
-      .credential-grid {
+      .flow-steps,
+      .profile-row,
+      .cred-list {
         grid-template-columns: 1fr;
       }
-
-      .accordion-header {
-        padding: 18px 20px;
-      }
-
-      .accordion-body {
-        padding: 0 20px 20px;
-      }
+      .profile-row { gap: 8px; }
+      .primary-offer, .contact-card { padding: 24px 20px; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="brand" data-tab="overview">kodyork</div>
-      <nav class="nav-tabs" aria-label="Primary Navigation">
-        <button class="nav-btn active" data-tab="overview">Overview</button>
-        <button class="nav-btn" data-tab="profile">Profile</button>
-        <button class="nav-btn" data-tab="contact">Contact</button>
+  <header>
+    <div class="wrap header-inner">
+      <button class="brand" data-tab="overview">kodyork</button>
+      <nav aria-label="Navigation">
+        <button class="nav-link active" data-tab="overview">Overview</button>
+        <button class="nav-link" data-tab="profile">Profile</button>
+        <button class="nav-link" data-tab="contact">Contact</button>
       </nav>
-    </header>
+    </div>
+  </header>
 
-    <main>
-      <!-- Overview Tab -->
-      <section id="overview" class="tab-panel active">
-        <div class="frame hero">
-          <div class="eyebrow">Practical Multilingual Advisory</div>
-          <h1>
-            Precision in English.<br />
-            <span class="underline">Leverage across borders.</span>
-          </h1>
-          <div class="hero-copy">
+  <main>
+    <div class="wrap">
+      <!-- OVERVIEW -->
+      <section id="overview" class="panel active">
+        <div class="hero">
+          <div class="kicker">Cross-Border Business English</div>
+          <h1>伝えるべき論点を、<br />迷わず、スマートに。</h1>
+          <div class="hero-lead">
             <p>
-              外資系・グローバル案件の現場で伝えるべきことをスマートに伝えるために。<br />
-              実践的なビジネス英語／多言語習得をしてきた私が、語学の方法、設計、手入れなどを楽しくお伝えします！
+              外資系・グローバル案件の現場で伝えるべきことをスマートに伝えるために。実践的なビジネス英語／多言語習得をしてきた私が、語学の方法、設計、手入れなどを楽しくお伝えします！
             </p>
             <p>
               感覚や気合いだけに頼らず、構造・語彙・実務シナリオをとおして、最短で伝わる表現を身につけられるようにお手伝いします。
             </p>
           </div>
-          <div class="btn-group">
-            <button class="btn btn-primary" data-scroll="programs">プログラムを見る</button>
-            <button class="btn btn-secondary" data-tab="contact">お問い合わせ</button>
+          <div class="cta-row">
+            <button class="btn-primary" data-tab="contact">初回相談を申し込む</button>
+            <button class="text-action" data-scroll="offering">プログラムを見る</button>
           </div>
         </div>
 
-        <div id="programs" class="programs-grid">
-          <article class="program-card">
-            <div class="card-index">01 / Primary</div>
-            <h2>Business English</h2>
-            <p class="program-lead">
-              会議・進捗報告・仕様確認・コスト交渉など、利害が動く現場で迷わないための実践英語。
-            </p>
-            <ul class="program-list">
-              <li>外資・グローバル案件向けの実務スクリプト添削と壁打ち</li>
-              <li>英語での会議進行・合意形成・ネゴシエーション設計</li>
-              <li>業務負荷を抑えながら定着させる、週次レビューと自習設計</li>
-            </ul>
-          </article>
-
-          <article class="program-card">
-            <div class="card-index">02 / Extension</div>
-            <h2>Chinese &amp; Multilingual</h2>
-            <p class="program-lead">
-              英語の枠を超え、中華圏の一次情報・現場コミュニケーションまで射程に入れるための拡張プログラム。
-            </p>
-            <ul class="program-list">
-              <li>中華圏の本社・取引先との1on1やチャットで機能する実務中国語</li>
-              <li>多言語（英語・中国語・韓国語など）を並行して立ち上げる学習設計</li>
-              <li>既存の実務英語プログラムへの追加・個別カスタマイズ対応</li>
-            </ul>
-          </article>
+        <div class="block" id="sample">
+          <div class="block-head">
+            <h2>発話サンプル（限定公開）</h2>
+            <span class="num">01</span>
+          </div>
+          <p class="lead-sub">
+            会議・交渉のトーンと、言語を切り替える際の思考のテンポを確認できます。
+          </p>
+          <div class="video-box">
+            <div class="video-ratio">
+              <!-- YouTube限定公開動画の VIDEO_ID を差し替えてください -->
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/VIDEO_ID"
+                title="kodyork speaking sample"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="video-caption">
+              English &amp; Mandarin briefing sample (Unlisted).
+            </div>
+          </div>
         </div>
 
-        <div class="accordion" id="methodology-accordion">
-          <button class="accordion-header" aria-expanded="false">
-            <span>指導方針について (Methodology)</span>
-            <span class="accordion-icon">＋</span>
-          </button>
-          <div class="accordion-body">
+        <div class="block" id="offering">
+          <div class="block-head">
+            <h2>提供内容</h2>
+            <span class="num">02</span>
+          </div>
+
+          <div class="primary-offer">
+            <div class="tag">Main Program</div>
+            <h2>ビジネス英語・越境実務コーチング</h2>
+            <ul class="offer-points">
+              <li>会議進行・進捗共有・仕様調整・価格交渉の実務スクリプト添削</li>
+              <li>週次レビューと非同期チャットによる定着設計</li>
+              <li>業務負荷を上げない自習メニューの選定</li>
+            </ul>
+            <button class="btn-primary" data-tab="contact">適合確認・相談する</button>
+          </div>
+
+          <div class="option-offer">
+            <div class="tag">Optional Add-on</div>
+            <h3>中国語・多言語の設計サポート</h3>
             <p>
-              語学を単なる「暗記量」ではなく「構造と運用」として扱います。現在の語彙サイズや実務上の詰まりを正確に診断し、目標とする場面（会議・交渉・試験・読解）に不要な学習の優先度を下げ、あえて削ぎ落とすことで、最小の工数で最大の成果を目指します。
+              ビジネス英語の枠組みをベースに、中華圏との実務連絡や複数言語の並行立ち上げを個別で調整します。
             </p>
           </div>
+        </div>
+
+        <div class="block">
+          <div class="block-head">
+            <h2>進め方</h2>
+            <span class="num">03</span>
+          </div>
+          <p class="method-note">
+            語学を単なる「暗記量」ではなく「構造と運用」として扱います。現在の語彙サイズや実務上の詰まりを正確に診断し、目標とする場面（会議・交渉・試験・読解）に不要な学習の優先度を下げ、あえて削ぎ落とすことで、最小の工数で最大の成果を目指します。
+          </p>
+          <ol class="flow-steps">
+            <li><strong>1. 詰まりの特定</strong>使う場面とボトルネックを1つに絞る</li>
+            <li><strong>2. 削ぎ落とし設計</strong>不要な教材・暗記を止めて型を作る</li>
+            <li><strong>3. 実戦と手入れ</strong>週次で言い回しを磨き定着させる</li>
+          </ol>
         </div>
       </section>
 
-      <!-- Profile Tab -->
-      <section id="profile" class="tab-panel">
-        <div class="frame">
-          <div class="section-block">
-            <div class="section-label">Background</div>
+      <!-- PROFILE -->
+      <section id="profile" class="panel">
+        <div class="profile-row">
+          <div class="profile-key">Background</div>
+          <div>
             <h2>来歴</h2>
             <p>
-              慶應義塾大学商学部卒。北京大学光華管理学院国際本科卒。<br />
-              外資系ハードウェアメーカーにてグローバルプロジェクトマネジメントに従事し、日・英・中を横断した折衝・進行管理を担当。
+              慶應義塾大学商学部卒。北京大学光華管理学院国際本科卒。外資系ハードウェアメーカーにてグローバルプロジェクトマネジメントに従事し、日・英・中を横断した折衝・進行管理を担当。
             </p>
           </div>
+        </div>
 
-          <div class="section-block">
-            <div class="section-label">Credentials</div>
+        <div class="profile-row">
+          <div class="profile-key">Credentials</div>
+          <div>
             <h2>資格</h2>
-            <ul class="credential-grid">
+            <ul class="cred-list">
               <li>実用英語技能検定1級</li>
               <li>TOEIC L&amp;R 990</li>
               <li>TOEIC S&amp;W 370</li>
               <li>TOEFL iBT 103</li>
               <li>IELTS OA 7.5</li>
-              <li>HSK6級</li>
+              <li>HSK6級（213点）</li>
+              <li>HSK5級（218点）</li>
               <li>中国語検定2級</li>
             </ul>
           </div>
-
-          <div class="section-block">
-            <div class="section-label">Archive</div>
-            <h2>指導実績について（大学受験英語）</h2>
-            <p>
-              これまで、大学受験英語を中心に指導を行い、基礎から最難関レベルまでの読解・語彙・記述力の引き上げを手がけてきました。現在は社会人向けの実務英語・多言語設計を主軸としていますが、大学受験英語についても空き状況に応じて個別枠で相談を受け付けています。
-            </p>
-          </div>
         </div>
       </section>
 
-      <!-- Contact Tab -->
-      <section id="contact" class="tab-panel">
-        <div class="frame contact-frame">
-          <div class="eyebrow">Inquiry</div>
-          <h2>Contact / Inquiry</h2>
+      <!-- CONTACT -->
+      <section id="contact" class="panel">
+        <div class="contact-card">
+          <div class="kicker">Inquiry</div>
+          <h2>ご相談・お申し込み</h2>
           <p>
-            現在は少人数・非同期ベースを中心に受け付けています。<br />
-            課題の整理やプログラムの適合確認など、まずは短いメッセージからご相談ください。
+            現在は少人数・非同期ベースを中心に受け付けています。現在の職種や伸ばしたい場面を短くお送りください。
           </p>
-          <!-- メールアドレスまたはGoogleフォーム等のURLに差し替えてください -->
-          <a href="mailto:your-email@example.com?subject=kodyork%20%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B" class="btn btn-primary">
-            お問い合わせ
+          <!-- メールアドレスまたはフォームURLに差し替えてください -->
+          <a
+            href="mailto:your-email@example.com?subject=kodyork%20%E3%81%94%E7%9B%B8%E8%AB%87"
+            class="btn-primary"
+          >
+            メールで問い合わせる
           </a>
         </div>
       </section>
-    </main>
+    </div>
+  </main>
 
-    <footer>
-      &copy; 2026 kodyork
-    </footer>
-  </div>
+  <footer>
+    <div class="wrap" style="display:flex;justify-content:space-between;width:100%;flex-wrap:wrap;gap:12px;">
+      <span>&copy; 2026 kodyork</span>
+      <span>Tokyo / Yokohama</span>
+    </div>
+  </footer>
 
   <script>
-    const navButtons = document.querySelectorAll('.nav-btn');
-    const tabTriggers = document.querySelectorAll('[data-tab]');
-    const tabPanels = document.querySelectorAll('.tab-panel');
-    const scrollButtons = document.querySelectorAll('[data-scroll]');
+    const panels = document.querySelectorAll('.panel');
+    const navLinks = document.querySelectorAll('.nav-link');
 
-    function switchTab(targetId) {
-      tabPanels.forEach(panel => {
-        panel.classList.toggle('active', panel.id === targetId);
-      });
-      navButtons.forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.tab === targetId);
-      });
+    function openTab(id) {
+      panels.forEach(p => p.classList.toggle('active', p.id === id));
+      navLinks.forEach(n => n.classList.toggle('active', n.dataset.tab === id));
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    tabTriggers.forEach(el => {
-      el.addEventListener('click', () => {
-        const target = el.dataset.tab;
-        if (target) switchTab(target);
-      });
+    document.querySelectorAll('[data-tab]').forEach(el => {
+      el.addEventListener('click', () => openTab(el.dataset.tab));
     });
 
-    scrollButtons.forEach(el => {
+    document.querySelectorAll('[data-scroll]').forEach(el => {
       el.addEventListener('click', () => {
-        const targetEl = document.getElementById(el.dataset.scroll);
-        if (targetEl) {
-          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
+        openTab('overview');
+        setTimeout(() => {
+          const target = document.getElementById(el.dataset.scroll);
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 60);
       });
-    });
-
-    const accordion = document.getElementById('methodology-accordion');
-    const accordionHeader = accordion.querySelector('.accordion-header');
-    accordionHeader.addEventListener('click', () => {
-      const isOpen = accordion.classList.toggle('open');
-      accordionHeader.setAttribute('aria-expanded', String(isOpen));
     });
   </script>
 </body>
